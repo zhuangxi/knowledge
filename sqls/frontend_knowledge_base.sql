@@ -44,11 +44,16 @@ CREATE TABLE tech_subcategory (
   description VARCHAR(500)    NOT NULL DEFAULT ''     COMMENT '小类描述',
   sort_order  INT UNSIGNED    NOT NULL DEFAULT 0      COMMENT '排序值，越小越靠前',
   status      TINYINT UNSIGNED NOT NULL DEFAULT 1     COMMENT '状态：1-启用，0-停用',
+  document_section_id BIGINT UNSIGNED NULL           COMMENT '对应教程章节记录ID（document_sections.id）',
+  chapter_index      SMALLINT UNSIGNED NULL          COMMENT '教程章序号，从1开始',
+  source_format      VARCHAR(20)    NOT NULL DEFAULT 'markdown' COMMENT '来源内容格式，统一为 markdown',
+  content_hash       CHAR(64)       NULL             COMMENT '章节内容 SHA-256',
   created_at  DATETIME        NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
   updated_at  DATETIME        NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
   PRIMARY KEY (id),
   UNIQUE KEY uk_cat_code (category_id, code),
   KEY idx_category_sort (category_id, sort_order),
+  KEY idx_sub_doc_section (document_section_id),
   CONSTRAINT fk_sub_category
     FOREIGN KEY (category_id) REFERENCES tech_category (id)
     ON DELETE CASCADE ON UPDATE CASCADE
@@ -68,11 +73,18 @@ CREATE TABLE knowledge_point (
   tags           VARCHAR(255)    NOT NULL DEFAULT ''     COMMENT '标签，多个用英文逗号分隔',
   sort_order     INT UNSIGNED    NOT NULL DEFAULT 0      COMMENT '排序值，越小越靠前',
   status         TINYINT UNSIGNED NOT NULL DEFAULT 1     COMMENT '状态：1-启用，0-停用',
+  document_id         BIGINT UNSIGNED NULL           COMMENT '所属文档ID（documents.id）',
+  document_section_id BIGINT UNSIGNED NULL           COMMENT '对应教程小节记录ID（document_sections.id）',
+  heading_level       TINYINT UNSIGNED NULL          COMMENT 'Markdown 标题级别 1-6',
+  heading_path        VARCHAR(2000)  NULL            COMMENT '完整标题层级路径',
+  source_format       VARCHAR(20)    NOT NULL DEFAULT 'markdown' COMMENT '来源内容格式，统一为 markdown',
+  content_hash        CHAR(64)       NULL            COMMENT '小节内容 SHA-256',
   created_at     DATETIME        NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
   updated_at     DATETIME        NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
   PRIMARY KEY (id),
   KEY idx_sub_sort (subcategory_id, sort_order),
   KEY idx_difficulty (difficulty),
+  KEY idx_kp_doc_section (document_section_id),
   CONSTRAINT fk_kp_subcategory
     FOREIGN KEY (subcategory_id) REFERENCES tech_subcategory (id)
     ON DELETE CASCADE ON UPDATE CASCADE

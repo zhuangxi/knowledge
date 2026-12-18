@@ -10,9 +10,12 @@ export const resources = {
   },
   subcategories: {
     table: 'tech_subcategory',
-    fields: ['category_id', 'name', 'code', 'description', 'sort_order', 'status'],
-    filterable: ['category_id', 'code', 'status'],
-    sortable: ['id', 'name', 'category_id', 'sort_order', 'created_at'],
+    fields: [
+      'category_id', 'name', 'code', 'description', 'sort_order', 'status',
+      'chapter_index', 'source_format',
+    ],
+    filterable: ['category_id', 'code', 'status', 'chapter_index'],
+    sortable: ['id', 'name', 'category_id', 'sort_order', 'chapter_index', 'created_at'],
     defaultOrder: '`sort_order` ASC, `id` ASC',
   },
   points: {
@@ -20,9 +23,13 @@ export const resources = {
     fields: [
       'subcategory_id', 'title', 'summary', 'content',
       'difficulty', 'importance', 'tags', 'sort_order', 'status',
+      'heading_level', 'heading_path', 'source_format',
     ],
-    filterable: ['subcategory_id', 'difficulty', 'importance', 'status'],
-    sortable: ['id', 'title', 'subcategory_id', 'sort_order', 'difficulty', 'importance', 'created_at'],
+    filterable: ['subcategory_id', 'difficulty', 'importance', 'status', 'heading_level'],
+    sortable: [
+      'id', 'title', 'subcategory_id', 'sort_order',
+      'difficulty', 'importance', 'heading_level', 'created_at',
+    ],
     defaultOrder: '`sort_order` ASC, `id` ASC',
   },
   questions: {

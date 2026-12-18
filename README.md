@@ -48,7 +48,7 @@ npm start
 | `DB_PORT`     | `3306`       | 端口       |
 | `DB_USER`     | `root`       | 用户名     |
 | `DB_PASSWORD` | 空           | 密码       |
-| `DB_NAME`     | `knowledge`  | 数据库名   |
+| `DB_NAME`     | `knowledge1`  | 数据库名   |
 
 首次使用请先复制 `.env.example` 为 `.env` 并按需修改。
 
@@ -100,6 +100,8 @@ mysql -u root --socket=/tmp/mysql.sock knowledge < sqls/frontend_knowledge_seed.
 | 小类 | `/api/subcategories` | `tech_subcategory` |
 | 知识点 | `/api/points`   | `knowledge_point`     |
 | 面试题 | `/api/questions` | `interview_question`  |
+
+> 小类表已扩展 `document_section_id`、`chapter_index`、`source_format`、`content_hash` 字段；知识点表已扩展 `document_id`、`document_section_id`、`heading_level`、`heading_path`、`source_format`、`content_hash` 字段。JavaScript 大类下的小类按《ECMAScript 6 入门》33 章组织，每个小类可包含多个知识点（小节）。
 
 | 方法   | 路径                     | 说明         |
 | ------ | ------------------------ | ------------ |
